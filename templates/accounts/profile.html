@@ -1,0 +1,39 @@
+{% load static %}   
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}Profile{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_css %}
+</head>
+<body class="bg-gray-50 text-black font-serif leading-normal tracking-normal flex items-center justify-center min-h-screen">
+
+    <div class="min-h-screen bg-gradient-to-r flex items-center justify-center ">
+
+        <div class="bg-white shadow-xl rounded-2xl w-full max-w-md p-8">
+
+            <div class="text-center mb-6">
+                <h1 class="text-4xl font-bold text-gray-800">Update Profile</h1>
+                <p class="text-gray-500 mt-2">Edit your information below</p>
+            </div>
+
+            <form method="post" action="{% url 'profile' %}">
+                {% csrf_token %}
+                {% include "forms.html" with form=form %}
+                <input type ="hidden" name="next" value="{{ next }}">
+                <button type="submit"
+                    class="w-75 ml-10 text-white bg-blue-600 font-semibold py-3 rounded-xl shadow-md hover:bg-blue-700 transition-all duration-200 mt-5">
+                    Update Profile
+                </button>
+            </form> 
+            <div class="mt-4 text-center">
+                <a href="{% url 'password_change' %}" class="text-blue-600 hover:underline text-sm">
+                    Change Password
+                </a>   
+        </div>
+    </div>
+</body>
+</html>    

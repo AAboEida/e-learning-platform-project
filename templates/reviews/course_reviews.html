@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Course Reviews{% endblock %}
+{% block header %}
+    <h1 class="text-3xl font-bold">Course Reviews</h1>
+{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for review in reviews %}
+        <div class="bg-white p-6 rounded-lg shadow-md border-2 border-blue-500">
+            <h3 class="text-xl font-semibold mb-2">{{ review.course.title }}</h3>
+            <p class="text-gray-600 mb-4">Rating: {{ review.rating }} / 5</p>
+            <p class="text-gray-800">{{ review.comment }}</p>
+        </div>
+        {% empty %}
+        <p class="text-gray-600">No reviews available.</p>
+        {% endfor %}
+        
+    </div>
+    {% if is_paginated %}
+    <div class="mt-6 flex justify-center">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300">Previous</a
+        {% endif %}
+        <span class="mx-2 text-gray-600">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="px-4 py
+        bg-gray-200 text-gray-800 rounded hover:bg-gray-300">Next</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    <a href="{% url 'courses:course_detail' course.slug %}" class="mt-4 inline-block bg-gray-200 text-gray-800 py-2 px-4 rounded hover:bg-gray-300">
+        Back to Course
+    </a>
+</div>
+{% endblock %}      
